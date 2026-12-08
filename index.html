@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レンタルサーバー vs 無料ホスティング 3年総コスト＆トラップ防衛チェッカー</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>レンタルサーバー vs 無料静的ホスティング<br>実質3年総コスト＆更新料・商用利用トラップ防衛チェッカー</h1>
+<p class="disc">※概算比較です。各社のキャンペーン・為替・維持調整費率は変動します。最終申込前に必ず各社公式料金表をご確認ください。投資・契約の助言ではありません。</p></header>
+<main>
+<section class="card"><h2>1. サイト用途</h2>
+<label>サイト種別<select id="siteType"><option value="static">静的（HTML/JS・ポートフォリオ・マイクロツール）</option><option value="nextjs_app">Next.js等フレームワーク</option><option value="wordpress">WordPress（ブログ・CMS）</option></select></label>
+<label class="chk"><input type="checkbox" id="commercial"> 商用・収益化予定（アフィリエイト・有料商品・SaaS等）</label>
+<label>契約想定期間<select id="years"><option value="1">1年</option><option value="2">2年</option><option value="3" selected>3年</option></select></label>
+</section>
+<section class="card"><h2>2. ドメイン・為替 <span class="badge">参考目安（2026年12月時点）</span></h2>
+<label>ドメイン<select id="domainType"><option value="subdomain">無料サブドメイン（*.github.io等）</option><option value="com">.com</option><option value="jp">.jp</option></select></label>
+<label>レジストラ<select id="registrar"><option value="onamae">お名前.com（維持調整費25.50%）</option><option value="xserver">XServerドメイン（維持調整費0%）</option><option value="cloudflare">Cloudflare Registrar（.comのみ）</option></select></label>
+<label>為替（円/USD）<input id="fx" type="number" step="0.1" value="160.5" min="0"></label>
+<label>海外事務手数料（%）<input id="fxFee" type="number" step="0.01" value="3.63" min="0"></label>
+<details><summary>ドメイン料金を手入力で上書き（選択レジストラ）</summary>
+<label>初年度（円）<input id="domainFirst" type="number" min="0" placeholder="空欄=プリセット"></label>
+<label>更新年額（円）<input id="domainRenew" type="number" min="0" placeholder="空欄=プリセット"></label>
+<label>維持調整費率（%）<input id="surchargePct" type="number" step="0.01" min="0" placeholder="空欄=プリセット"></label></details>
+</section>
+<section class="card"><h2>3. サーバー月額の手入力上書き（円/月・任意）<span class="badge">参考目安（2026年12月時点）</span></h2>
+<div class="grid">
+<label>さくら<input type="number" min="0" data-ov="sakura"></label>
+<label>ロリポップ ライト<input type="number" min="0" data-ov="lolilite"></label>
+<label>エックスサーバー<input type="number" min="0" data-ov="xserver"></label>
+<label>ConoHa WING<input type="number" min="0" data-ov="conoha"></label>
+<label>ロリポップ ハイスピード<input type="number" min="0" data-ov="lolihigh"></label>
+<label>Vercel Pro<input type="number" min="0" data-ov="vercelPro"></label></div>
+</section>
+<section class="card"><h2>実質総コスト比較（ルート別）</h2><div id="routes"></div><p id="saving" class="save"></p></section>
+<section class="card"><h2>ドメイン維持費比較（維持調整費 0% vs 25.50%）</h2><div id="domainCard"></div></section>
+<section class="card"><h2>トラップ警告</h2><div id="alerts"></div></section>
+<section class="card"><h2>契約前確認チェックリスト</h2><pre id="checklistText"></pre>
+<button id="copyBtn" type="button">1クリックコピー</button> <span id="copyMsg"></span>
+<button id="resetBtn" type="button" class="sub">入力をリセット</button></section>
+</main>
+<footer><p>価格・規約は「参考目安（2026年12月時点）」です。出典は各社公式（GitHub Docs / Cloudflare Docs / Vercel Pricing / 各レンタルサーバー・レジストラ公式）。</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
